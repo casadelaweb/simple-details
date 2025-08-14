@@ -1,0 +1,35 @@
+{
+  "name": "simple-details",
+  "version": "0.0.1",
+  "description": "simple animated details package",
+  "main": "src/index.html",
+  "scripts": {
+    "start:vanilla": "vite --config vite.config.vanilla.ts",
+    "build:vue": "vite build --config vite.config.vue.ts",
+    "build:react": "vite build --config vite.config.react.ts",
+    "build:vanilla": "vite build --config vite.config.vanilla.ts",
+    "build": "npm run build:vue && npm run build:react && npm run build:vanilla"
+  },
+  "keywords": [
+    "animated",
+    "details",
+    "summary",
+    "accordeon"
+  ],
+  "author": "https://github.com/casadelaweb/",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "24.2.1",
+    "sass": "1.90.0",
+    "typescript": "5.9.2",
+    "vite": "7.1.2"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "5.0.0",
+    "@vitejs/plugin-vue": "6.0.1",
+    "es-toolkit": "1.39.9",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "vue": "3.5.18"
+  }
+}
