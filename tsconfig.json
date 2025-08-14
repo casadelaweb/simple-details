@@ -8,6 +8,7 @@
     "strict": true,
     "jsx": "react-jsx",
     "esModuleInterop": true,
+    "baseUrl": "./",
     "paths": {
       "src/*": [
         "src/*"
@@ -15,8 +16,8 @@
     }
   },
   "include": [
-    "src/**/*",
-    "vite-env.d.ts"
+    "./src/**/*",
+    "./vite-env.d.ts"
   ],
   "exclude": [
     "node_modules",

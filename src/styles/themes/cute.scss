@@ -1,38 +1,32 @@
 .sd_cute {
-  /* Colors */
   --sd_colorText: #000000;
   --sd_colorTextSecondary: #333333;
   --sd_colorBg: #ffffff;
   --sd_colorBorder: #f7f7f7;
-  --sd_colorBorderLight: transparent; /* Не указан в блоке, оставляем исходное */
+  --sd_colorBorderLight: transparent;
   --sd_colorHover: rgba(255, 90, 95, 0.05);
-  --sd_colorButtonHover: #ff5a5f; /* Цвет кнопки по умолчанию */
-  --sd_colorLink: #ff5a5f; /* Аналогично акцентному цвету */
-  --sd_colorLinkHover: #ff5a5f; /* Аналогично акцентному цвету */
-  --sd_colorFocus: #ff5a5f; /* Аналогично акцентному цвету */
-  --sd_colorActive: #ff5a5f; /* Аналогично акцентному цвету */
+  --sd_colorButtonHover: #ff5a5f;
+  --sd_colorLink: #ff5a5f;
+  --sd_colorLinkHover: #ff5a5f;
+  --sd_colorFocus: #ff5a5f;
+  --sd_colorActive: #ff5a5f;
 
-  /* Border radius */
   --sd_radiusBase: 12px;
   --sd_radiusRound: 50%;
 
-  /* Shadows */
   --sd_shadowCard: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --sd_shadowButton: none; /* Не указана в блоке */
+  --sd_shadowButton: none;
 
-  /* Typography */
   --sd_fontSizeBase: 14px;
   --sd_fontSizeMd: 15px;
   --sd_fontSizeButton: 16px;
   --sd_lineHeightBase: 1.6;
-  --sd_letterSpacingBase: normal; /* Не указано в блоке */
+  --sd_letterSpacingBase: normal;
 
-  /* Spacing */
-  --sd_gapSm: 16px; /* Используется как padding-bottom Body */
+  --sd_gapSm: 16px;
   --sd_gapMd: 16px;
   --sd_gapLg: 20px;
 
-  /* Scrollbar (не указаны в блоке, оставляем исходные) */
   --sd_scrollbarWidth: 6px;
   --sd_scrollbarThumb: #484848;
   --sd_scrollbarTrack: #ffffff;

@@ -132,12 +132,7 @@ export class SimpleDetails {
 
   private handleClick(event: MouseEvent): void {
     const target = event.target as HTMLElement
-    // @ts-ignore
     const condition: HTMLElement = target.closest(this.selectors.summary) || target.closest(this.selectors.button)
-
-    // if (this.options.disableAfter !== null && this.options.disableAfter > 0) {
-    //   this.disable()
-    // }
 
     if (condition && !target.closest('a[href]')) {
       event.preventDefault()
@@ -190,7 +185,7 @@ export class SimpleDetails {
   private setupScrollbarStyles(element: HTMLElement): void {
     const hasVerticalScrollbar: boolean = this.hasVerticalScrollbar(element)
 
-    if (hasVerticalScrollbar === false) {
+    if (!hasVerticalScrollbar) {
       element.classList.remove(this.selectors.scrollbars.vertical)
     } else {
       element.classList.add(this.selectors.scrollbars.vertical)
@@ -242,10 +237,8 @@ export class SimpleDetails {
   }
 
   private updateElementsData(elements: HTMLElement[]): iElementData[] {
-    // @ts-ignore
-    return elements.map((element: HTMLDetailsElement) => {
+    return elements.map((element) => {
       const isOpen = element.classList.contains('open') || element.hasAttribute('open')
-      // @ts-ignore
       const content: HTMLElement = element.querySelector(this.selectors.content)
       if (isOpen) content.classList.add('open')
 

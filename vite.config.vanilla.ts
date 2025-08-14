@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import path from 'path'
+import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   root: path.resolve(__dirname, './'),
-  base: 'dist',
+  base: '/dist',
   build: {
     minify: 'esbuild',
     target: 'es2015',
@@ -11,7 +12,7 @@ export default defineConfig({
     cssMinify: 'esbuild',
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, 'src/index.html'),
+        main: path.resolve(__dirname, './index.html'),
       },
       output: {
         assetFileNames: (assetInfo) => {
@@ -25,15 +26,12 @@ export default defineConfig({
               return 'img/[name][extname]'
             }
             if (ext === '.css') {
-              const entryName = assetInfo.names.some((name) => {
-                return name.includes('microfronts')
-              }) ? 'microfronts' : 'main'
-              return `styles/${ entryName }.css`
+              return `vanilla/styles.css`
             }
           }
-          return 'assets/[name][extname]'
+          return '/vanilla/assets/[name][extname]'
         },
-        entryFileNames: 'scripts/[name].js',
+        entryFileNames: 'vanilla/index.js',
       },
     },
   },
@@ -42,4 +40,11 @@ export default defineConfig({
       src: path.resolve(__dirname, 'src'),
     },
   },
+  // plugins: [
+  //   dts({
+  //     outDir: 'dist/vanilla/types',
+  //     insertTypesEntry: true,
+  //     rollupTypes: true,
+  //   }),
+  // ]
 })
