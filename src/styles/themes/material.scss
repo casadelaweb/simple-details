@@ -1,0 +1,33 @@
+.sd_material {
+  --sd_colorText: #1a3c34;
+  --sd_colorTextSecondary: #1a3c34;
+  --sd_colorBg: #f5f6f5;
+  --sd_colorBorder: #c8e6c9;
+  --sd_colorBorderLight: #c8e6c9;
+  --sd_colorHover: #c8e6c9;
+  --sd_colorButtonHover: #388e3c;
+  --sd_colorLink: #4caf50;
+  --sd_colorLinkHover: #388e3c;
+  --sd_colorFocus: #4caf50;
+  --sd_colorActive: #c8e6c9;
+
+  --sd_radiusBase: 8px;
+  --sd_radiusRound: 50%;
+
+  --sd_shadowCard: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --sd_shadowButton: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  --sd_fontSizeBase: 16px;
+  --sd_fontSizeButton: 16px;
+  --sd_lineHeightBase: 1.6;
+  --sd_letterSpacingBase: normal;
+
+  --sd_gapSm: 12px;
+  --sd_gapMd: 16px;
+  --sd_gapLg: 16px;
+
+  --sd_scrollbarWidth: 6px;
+  --sd_scrollbarThumb: #c8e6c9;
+  --sd_scrollbarTrack: #f5f6f5;
+  --sd_scrollbarThumbBorder: #f5f6f5;
+}

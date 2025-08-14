@@ -1,0 +1,33 @@
+.sd_sunny {
+  --sd_colorText: #3e2723;
+  --sd_colorTextSecondary: #3e2723;
+  --sd_colorBg: #fff3e0;
+  --sd_colorBorder: #ffcc80;
+  --sd_colorBorderLight: #ffcc80;
+  --sd_colorHover: #ffb300;
+  --sd_colorButtonHover: #ffb300;
+  --sd_colorLink: #ef6c00;
+  --sd_colorLinkHover: #ff8f00;
+  --sd_colorFocus: #ef6c00;
+  --sd_colorActive: #ffcc80;
+
+  --sd_radiusBase: 12px;
+  --sd_radiusRound: 50%;
+
+  --sd_shadowCard: 0 4px 12px rgba(255, 111, 0, 0.2);
+  --sd_shadowButton: 0 2px 6px rgba(255, 111, 0, 0.3);
+
+  --sd_fontSizeBase: 16px;
+  --sd_fontSizeButton: 16px;
+  --sd_lineHeightBase: 1.6;
+  --sd_letterSpacingBase: normal;
+
+  --sd_gapSm: 8px;
+  --sd_gapMd: 16px;
+  --sd_gapLg: 16px;
+
+  --sd_scrollbarWidth: 6px;
+  --sd_scrollbarThumb: #ffcc80;
+  --sd_scrollbarTrack: #fff3e0;
+  --sd_scrollbarThumbBorder: #fff3e0;
+}
