@@ -1,0 +1,45 @@
+:root {
+  --sd_colorText: #000000;
+  --sd_colorTextSecondary: #484848;
+  --sd_colorBg: #ffffff;
+  --sd_colorBorder: #e0e0e0;
+  --sd_colorBorderLight: #f2f2f2;
+  --sd_colorHover: #fafafa;
+  --sd_colorButtonHover: #ebebeb;
+  --sd_colorLink: #ff5a5f;
+  --sd_colorLinkHover: #e04a50;
+  --sd_colorFocus: #007aff;
+  --sd_colorActive: #d6d6d6;
+
+  --sd_radiusBase: 12px;
+  --sd_radiusMd: 16px;
+  --sd_radiusRound: 50%;
+
+  --sd_shadowCard: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --sd_shadowButton: 2px 2px 8px rgba(0, 0, 0, 0.08);
+
+  --sd_fontSizeBase: 14px;
+  --sd_fontSizeMd: 16px;
+  --sd_fontSizeButton: 14px;
+  --sd_lineHeightBase: 1.4;
+  --sd_letterSpacingBase: 0.03em;
+
+  --sd_gapSm: 8px;
+  --sd_gapMd: 12px;
+  --sd_gapLg: 16px;
+
+  --sd_scrollbarWidth: 6px;
+  --sd_scrollbarThumb: #484848;
+  --sd_scrollbarTrack: #ffffff;
+  --sd_scrollbarThumbBorder: #ffffff;
+
+  @media screen and (min-width: 375px) {
+    --sd_radiusBase: 16px;
+    --sd_fontSizeBase: 15px;
+    --sd_fontSizeButton: 16px;
+  }
+
+  @media screen and (min-width: 1024px) {
+    --sd_fontSizeBase: 16px;
+  }
+}
