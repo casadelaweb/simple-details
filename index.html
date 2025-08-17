@@ -105,6 +105,16 @@ Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores eveniet exe
         </details>
       </div>
     </div>
-    <script src="./src/vanilla/main.ts" type="module"></script>
+    <script type="module">
+      import { SimpleDetails } from './src/vanilla/main'
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const globalSimpleDetails = new SimpleDetails({
+          theme: 'material',
+        })
+
+        globalSimpleDetails.init()
+      }, { passive: true, once: true, })
+    </script>
   </body>
 </html>

@@ -2,49 +2,63 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import dts from 'vite-plugin-dts'
 
-export default defineConfig({
-  root: path.resolve(__dirname, './'),
-  base: '/dist',
-  build: {
-    minify: 'esbuild',
-    target: 'es2015',
-    cssCodeSplit: false,
-    cssMinify: 'esbuild',
-    rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, './index.html'),
-      },
-      output: {
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.names && assetInfo.names.length > 0) {
-            const fileName = assetInfo.names[0]
-            const ext = path.extname(fileName).toLowerCase()
-            if (['.woff', '.woff2', '.ttf', '.eot', '.otf'].includes(ext)) {
-              return 'fonts/[name][extname]'
-            }
-            if (['.svg', '.jpg', '.jpeg', '.png', '.webp'].includes(ext)) {
-              return 'img/[name][extname]'
-            }
-            if (ext === '.css') {
-              return `vanilla/styles.css`
-            }
-          }
-          return '/vanilla/assets/[name][extname]'
+
+export default defineConfig(({ command }) => {
+  const isBuild = command === 'build'
+
+  return {
+    root: path.resolve(__dirname, './'),
+    base: isBuild ? '/' : '/dist',
+    build: {
+      minify: 'esbuild',
+      target: 'es2020',
+      cssCodeSplit: false,
+      cssMinify: 'esbuild',
+      ...(isBuild ? {
+        lib: {
+          entry: path.resolve(__dirname, 'src/vanilla/main.ts'),
+          name: 'SimpleDetails',
+          formats: ['es', 'cjs'],
+          fileName: (format) => `index.${format}.js`
+        }
+      } : {
+        rollupOptions: {
+          input: {
+            main: path.resolve(__dirname, './index.html'),
+          },
+          output: {
+            entryFileNames: 'assets/index.js',
+          },
         },
-        entryFileNames: 'vanilla/index.js',
+      }),
+      rollupOptions: {
+        output: {
+          assetFileNames: (assetInfo) => {
+            if (assetInfo.names && assetInfo.names.length > 0) {
+              const fileName = assetInfo.names[0]
+              const ext = path.extname(fileName).toLowerCase()
+              if (['.woff', '.woff2', '.ttf', '.eot', '.otf'].includes(ext)) {
+                return 'fonts/[name][extname]'
+              }
+              if (['.svg', '.jpg', '.jpeg', '.png', '.webp'].includes(ext)) {
+                return 'img/[name][extname]'
+              }
+              if (ext === '.css') {
+                return `styles.css`
+              }
+            }
+            return 'assets/[name][extname]'
+          },
+        },
       },
     },
-  },
-  resolve: {
-    alias: {
-      src: path.resolve(__dirname, 'src'),
+    resolve: {
+      alias: {
+        src: path.resolve(__dirname, 'src'),
+      },
     },
-  },
-  // plugins: [
-  //   dts({
-  //     outDir: 'dist/vanilla/types',
-  //     insertTypesEntry: true,
-  //     rollupTypes: true,
-  //   }),
-  // ]
+    plugins: [
+      ...(isBuild ? [dts({ insertTypesEntry: true })] : []),
+    ],
+  }
 })

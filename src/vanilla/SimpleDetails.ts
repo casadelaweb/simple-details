@@ -1,4 +1,3 @@
-import 'src/styles/main.scss'
 import type { iElementData, iOptions, iSelectors } from 'src/types/index.d.ts'
 
 export class SimpleDetails {
@@ -15,7 +14,6 @@ export class SimpleDetails {
     durationMin: 333,
     durationMax: 1000,
     durationPerHeight: 0.5,
-    //easing: 'cubic-bezier(.93,.51,.38,1.21)',
     easing:'ease-in-out',
     theme: 'default'
   }

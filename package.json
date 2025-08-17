@@ -1,6 +1,6 @@
 {
   "name": "simple-details",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "simple animated details package",
   "main": "src/index.html",
   "scripts": {
@@ -33,21 +33,15 @@
     "react-dom": "19.1.1",
     "vue": "3.5.18"
   },
-  "module": "./dist/vanilla/index.js",
-  "files": [
-    "dist"
-  ],
+  "module": "./dist/index.es.js",
   "exports": {
     ".": {
-      "import": {
-        "default": "./dist/vanilla/index.js"
-      }
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.cjs.js",
+      "import": "./dist/index.es.js"
     },
-    "./styles": {
-      "import": "./dist/vanilla/styles.css",
-      "require": "./dist/vanilla/styles.css"
-    },
-    "./package.json": "./package.json",
-    "./dist/*": "./dist/*"
-  }
+    "./styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"]
 }
