@@ -1,2 +1,3 @@
-export * from './main'
-export {}
+import { SimpleDetails } from './SimpleDetails'
+
+export { SimpleDetails }

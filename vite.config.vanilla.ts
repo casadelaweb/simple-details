@@ -16,10 +16,10 @@ export default defineConfig(({ command }) => {
       cssMinify: 'esbuild',
       ...(isBuild ? {
         lib: {
-          entry: path.resolve(__dirname, 'src/vanilla/main.ts'),
+          entry: path.resolve(__dirname, 'src/vanilla/index.ts'),
           name: 'SimpleDetails',
           formats: ['es', 'cjs'],
-          fileName: (format) => `index.${format}.js`
+          fileName: (format) => `index.${ format }.js`
         }
       } : {
         rollupOptions: {
@@ -58,7 +58,12 @@ export default defineConfig(({ command }) => {
       },
     },
     plugins: [
-      ...(isBuild ? [dts({ insertTypesEntry: true })] : []),
+      ...(isBuild ? [
+        dts({
+          insertTypesEntry: true,
+          include: ['./src/**/*.ts', './src/types/**/*.d.ts'],
+        })
+      ] : []),
     ],
   }
 })

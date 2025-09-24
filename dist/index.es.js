@@ -124,7 +124,6 @@ r.optionsDefault = {
   durationMin: 333,
   durationMax: 1e3,
   durationPerHeight: 0.5,
-  //easing: 'cubic-bezier(.93,.51,.38,1.21)',
   easing: "ease-in-out",
   theme: "default"
 };
