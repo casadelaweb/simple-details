@@ -10,111 +10,450 @@
     <meta content="dark light" name="color-scheme">
     <title>SimpleDetails</title>
     <style>
-      .SimpleDetails{
-        max-width: 480px;
-        margin-bottom: 20px;
+      .test-container {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .test-container h1 {
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      .test-container h2 {
+        font-size: 18px;
+        margin: 0 0 15px;
+        color: #555;
+      }
+
+      .test-section {
+        margin-bottom: 40px;
+        padding: 20px;
+        border-radius: 8px;
+        background: #f9f9f9;
+      }
+
+      .test-section .SimpleDetails {
+        margin-bottom: 10px;
+      }
+
+      .test-section .SimpleDetails:last-child {
+        margin-bottom: 0;
+      }
+
+      .themes-grid,
+      .easing-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+        gap: 10px;
+      }
+
+      .controls button {
+        font-size: 14px;
+        padding: 8px 16px;
+        cursor: pointer;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        background: #007bff;
+      }
+
+      .controls button:hover {
+        background: #0056b3;
+      }
+
+      .controls .status {
+        font-family: monospace;
+        font-size: 13px;
+        color: #666;
+      }
+
+      .events-log {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+        padding: 10px;
+        color: #fff;
+        border-radius: 4px;
+        background: #2a2a2a;
+        gap: 8px;
+      }
+
+      .events-log strong {
+        margin-right: 5px;
+      }
+
+      .events-log .event-tag {
+        font-family: monospace;
+        padding: 2px 8px;
+        border-radius: 3px;
+        background: #4a4a4a;
+      }
+
+      .events-log .clear-btn {
+        font-size: 12px;
+        margin-left: auto;
+        padding: 4px 10px;
+        cursor: pointer;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        background: #dc3545;
       }
     </style>
   </head>
   <body>
     <div id="app">
-      <div style="max-width: 1440px; padding: 0 20px; margin: 0 auto;">
-        <details class="SimpleDetails">
-          <summary class="SimpleDetailsSummary">
-            <span>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, neque.
-            </span>
-            <button type="button" class="SimpleDetailsButton">
-              <span class="iconfont icon-arrow-down"></span>
-            </button>
-          </summary>
-          <div class="SimpleDetailsBody">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium cupiditate distinctio dolorem eaque excepturi quidem suscipit voluptatibus. Alias, commodi dolore illum minima nemo neque perspiciatis possimus quae similique tempore velit?
+      <div class="test-container">
+        <h1>SimpleDetails Test Cases (Vanilla)</h1>
+
+        <!-- 1. Basic -->
+        <section class="test-section">
+          <h2>1. Default (basic)</h2>
+          <details class="SimpleDetails sd-main">
+            <summary class="SimpleDetailsSummary">
+              <span>Basic example</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Simple content with default settings.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 2. Themes -->
+        <section class="test-section">
+          <h2>2. Themes</h2>
+          <div class="themes-grid">
+            <details class="SimpleDetails sd-theme-default">
+              <summary class="SimpleDetailsSummary">
+                <span>Default theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Light theme by default</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-theme-dark">
+              <summary class="SimpleDetailsSummary">
+                <span>Dark theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Dark theme</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-theme-material">
+              <summary class="SimpleDetailsSummary">
+                <span>Material theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Material Design style</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-theme-cute">
+              <summary class="SimpleDetailsSummary">
+                <span>Cute theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Cute/playful theme</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-theme-sunny">
+              <summary class="SimpleDetailsSummary">
+                <span>Sunny theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Warm sunny theme</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-theme-blood_dragon">
+              <summary class="SimpleDetailsSummary">
+                <span>Blood Dragon theme</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Red-dark theme</p>
+              </div>
+            </details>
           </div>
-        </details>
-        <details class="SimpleDetails">
-          <summary class="SimpleDetailsSummary">
-            <span>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab consectetur consequatur, cum eligendi et illo, impedit ipsam laboriosam, laborum natus neque non nulla omnis provident quis reprehenderit tempore ullam veritatis.
-            </span>
-            <button type="button" class="SimpleDetailsButton">
-              <span class="iconfont icon-arrow-down"></span>
-            </button>
-          </summary>
-          <div class="SimpleDetailsBody">
-            <h1>Тестовый пост для проверки стилей</h1>
+        </section>
 
-            <p>Этот текст предназначен для проверки отображения HTML-элементов в посте. Здесь содержатся различные типы контента, которые могут встречаться в публикациях.</p>
-
-            <h2>Основные элементы</h2>
-
-            <p>Обычный абзац текста с <a href="#test-link">примером ссылки</a>. Ссылки могут быть как внутренними, так и ведущими на <a href="https://example.com" target="_blank">внешние ресурсы</a>.</p>
-
-            <h3>Нумерованный список</h3>
-            <ol>
-              <li>Первый пункт списка</li>
-              <li>Второй пункт с <em>курсивным</em> текстом</li>
-              <li>Третий пункт с <strong>жирным</strong> текстом</li>
-            </ol>
-
-            <h3>Маркированный список</h3>
-            <ul>
-              <li>Элемент списка 1</li>
-              <li>Элемент списка 2</li>
-              <li>Элемент списка 3</li>
-            </ul>
-
-            <p>Текст с разными <code>стилями</code>: <span style="color: red;">красный</span>, <small>маленький</small>, <mark>выделенный</mark>.</p>
-
-            <blockquote>
-              Это пример цитаты или выделенного блока текста. Обычно такие элементы имеют особое оформление.
-            </blockquote>
-
-            <p>Нижний индекс: H<sub>2</sub>O, верхний индекс: x<sup>2</sup>.</p>
-
-            <h2>Дополнительные элементы</h2>
-            <p>Горизонтальная линия ниже:</p>
-            <hr>
-            <p>Пример таблицы:</p>
-            <table border="1">
-              <tr>
-                <th>Заголовок 1</th>
-                <th>Заголовок 2</th>
-              </tr>
-              <tr>
-                <td>Ячейка 1</td>
-                <td>Ячейка 2</td>
-              </tr>
-            </table>
-
-            <p>Заключительный абзац с текстом, содержащим специальные символы: &copy; &trade; &amp;</p>
+        <!-- 3. Programmatic control -->
+        <section class="test-section">
+          <h2>3. Programmatic control (openAll / collapseAll / destroy)</h2>
+          <div class="controls">
+            <button id="btn-open-all">Open All</button>
+            <button id="btn-collapse-all">Collapse All</button>
+            <button id="btn-destroy">Destroy</button>
+            <button id="btn-reinit">Re-init</button>
+            <span class="status" id="programmatic-status">Status: active</span>
           </div>
-        </details>
-        <details class="SimpleDetails">
-          <summary class="SimpleDetailsSummary">
-            <span>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab consectetur consequatur, cum eligendi et illo, impedit ipsam laboriosam, laborum natus neque non nulla omnis provident quis reprehenderit tempore ullam veritatis.
-            </span>
-            <button type="button" class="SimpleDetailsButton">
-              <span class="iconfont icon-arrow-down"></span>
-            </button>
-          </summary>
-          <div class="SimpleDetailsBody">
-Lorem ipsum dolor sit amet, consectetur adipisicing elit. Asperiores eveniet exercitationem iste repellat veritatis. Animi blanditiis commodi consequuntur doloremque et, eveniet facilis illum, impedit labore mollitia nam optio qui rem repellat, sed tempora totam vel velit? Deserunt, dignissimos dolor dolorem fugit incidunt natus necessitatibus numquam vel. A, ad aliquam asperiores aspernatur assumenda aut consequatur dignissimos distinctio dolor earum enim et facere fugiat impedit ipsam iste itaque laudantium libero magni modi mollitia neque nulla numquam obcaecati odio odit optio perferendis placeat quae quisquam rem sed similique sint temporibus totam velit veniam. Cupiditate dolores doloribus eius enim esse eveniet ipsa officia suscipit?
-          </div>
-        </details>
+          <details class="SimpleDetails sd-programmatic">
+            <summary class="SimpleDetailsSummary">
+              <span>First accordion</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Use the buttons above to control all accordions in this section.</p>
+            </div>
+          </details>
+          <details class="SimpleDetails sd-programmatic">
+            <summary class="SimpleDetailsSummary">
+              <span>Second accordion</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Methods: openAll(), collapseAll(), destroy(), init()</p>
+            </div>
+          </details>
+          <details class="SimpleDetails sd-programmatic">
+            <summary class="SimpleDetailsSummary">
+              <span>Third accordion</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>After destroy(), clicking won't animate. Re-init to restore.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 4. Without button -->
+        <section class="test-section">
+          <h2>4. Without button</h2>
+          <details class="SimpleDetails sd-main">
+            <summary class="SimpleDetailsSummary">
+              <span>Component without button — click on entire summary</span>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>No button element in HTML. Toggle by clicking on summary text.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 5. Long content (scrollbar) -->
+        <section class="test-section">
+          <h2>5. Long content (scrollbar)</h2>
+          <details class="SimpleDetails sd-main">
+            <summary class="SimpleDetailsSummary">
+              <span>Lots of content — scrollbar test</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Paragraph 1. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 2. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 3. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 4. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 5. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 6. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 7. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 8. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 9. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 10. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 11. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 12. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 13. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 14. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 15. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 16. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 17. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 18. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 19. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+              <p>Paragraph 20. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet assumenda dolores eaque ipsum minus, placeat sapiente veniam voluptas.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 6. Fast clicks (animation cancellation) -->
+        <section class="test-section">
+          <h2>6. Fast clicks (animation cancellation)</h2>
+          <details class="SimpleDetails sd-slow">
+            <summary class="SimpleDetailsSummary">
+              <span>Click rapidly several times!</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Animation is slow (800-1500ms).</p>
+              <p>Try clicking several times rapidly — animation should correctly cancel and reverse direction.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 7. Breakpoints -->
+        <section class="test-section">
+          <h2>7. Breakpoints (adaptive settings)</h2>
+
+          <details class="SimpleDetails sd-bp-disabled">
+            <summary class="SimpleDetailsSummary">
+              <span>disabled: true on screens >= 1024px</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>On wide screens (>=1024px) animation is disabled and element is always open.</p>
+              <p>Resize the browser window to see animation.</p>
+            </div>
+          </details>
+
+          <details class="SimpleDetails sd-bp-speed">
+            <summary class="SimpleDetailsSummary">
+              <span>Different speed for different screens</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Base animation: 333-1000ms, ease-in-out</p>
+              <p>>=768px: 200-400ms, ease-out</p>
+              <p>>=1200px: 100-200ms, linear</p>
+              <p>Try resizing the window!</p>
+            </div>
+          </details>
+
+          <details class="SimpleDetails sd-bp-gradual">
+            <summary class="SimpleDetailsSummary">
+              <span>Gradual speedup + disable</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Mobile (&lt;600px): very slow (800-1500ms)</p>
+              <p>Tablets (>=600px): medium (400-800ms)</p>
+              <p>Laptops (>=900px): fast (200-400ms)</p>
+              <p>Desktop (>=1200px): disabled</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 8. Initially open -->
+        <section class="test-section">
+          <h2>8. Initially open (open attribute)</h2>
+          <details class="SimpleDetails sd-main" open>
+            <summary class="SimpleDetailsSummary">
+              <span>Open by default</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>This element has the <code>open</code> attribute set in HTML.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Nested details -->
+        <section class="test-section">
+          <h2>9. Nested details</h2>
+          <details class="SimpleDetails sd-main">
+            <summary class="SimpleDetailsSummary">
+              <span>Outer level</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Outer level content.</p>
+
+              <details class="SimpleDetails sd-main">
+                <summary class="SimpleDetailsSummary">
+                  <span>Nested level 1</span>
+                  <button class="SimpleDetailsButton" type="button">▼</button>
+                </summary>
+                <div class="SimpleDetailsBody">
+                  <p>Nested level 1 content.</p>
+
+                  <details class="SimpleDetails sd-main">
+                    <summary class="SimpleDetailsSummary">
+                      <span>Nested level 2</span>
+                      <button class="SimpleDetailsButton" type="button">▼</button>
+                    </summary>
+                    <div class="SimpleDetailsBody">
+                      <p>Deepest nesting level.</p>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </details>
+        </section>
+
+        <!-- 10. Rich HTML content -->
+        <section class="test-section">
+          <h2>10. Rich HTML content</h2>
+          <details class="SimpleDetails sd-main">
+            <summary class="SimpleDetailsSummary">
+              <span>Various HTML elements inside body</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <h3>Headings and text</h3>
+              <p>Regular paragraph with <a href="/">an example link</a>
+                and an <a href="https://example.com" target="_blank">external link</a>.</p>
+
+              <h3>Ordered list</h3>
+              <ol>
+                <li>First item</li>
+                <li>Second item with <em>italic</em> text</li>
+                <li>Third item with <strong>bold</strong> text</li>
+              </ol>
+
+              <h3>Unordered list</h3>
+              <ul>
+                <li>Item A</li>
+                <li>Item B</li>
+                <li>Item C</li>
+              </ul>
+
+              <p>Text with <code>code</code>,
+                <span style="color: red;">red</span>,
+                <small>small</small>,
+                <mark>highlighted</mark>.</p>
+
+              <blockquote>
+                This is a blockquote example with some quoted text content.
+              </blockquote>
+
+              <p>Subscript: H<sub>2</sub>O, Superscript: x<sup>2</sup>.</p>
+
+              <hr>
+
+              <table border="1">
+                <tr>
+                  <th>Header 1</th>
+                  <th>Header 2</th>
+                </tr>
+                <tr>
+                  <td>Cell 1</td>
+                  <td>Cell 2</td>
+                </tr>
+              </table>
+            </div>
+          </details>
+        </section>
       </div>
     </div>
+
     <script type="module">
-      import { SimpleDetails } from './src/vanilla/main'
+      const mode = import.meta.env.FRAMEWORK
 
-      document.addEventListener('DOMContentLoaded', () => {
-        const globalSimpleDetails = new SimpleDetails({
-          theme: 'material',
-        })
-
-        globalSimpleDetails.init()
-      }, { passive: true, once: true, })
+      if (mode === 'vanilla') {
+        import('/src/vanilla/main.ts')
+      } else if (mode === 'react') {
+        import('/src/react/main.tsx')
+      } else if (mode === 'vue') {
+        import('/src/vue/main.ts')
+      }
     </script>
   </body>
 </html>

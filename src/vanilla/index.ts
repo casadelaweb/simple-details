@@ -1,6 +1,19 @@
-import { SimpleDetails } from 'src/vanilla/SimpleDetails'
-import 'src/styles/main.scss'
+export { SimpleDetails } from './SimpleDetails'
 
-export { SimpleDetails }
+export type {
+  iElementData,
+  iOptions,
+  iSelectors,
+  EasingFunction,
+  ColorTheme,
+  Breakpoints,
+  BreakpointOptions
+} from 'src/types'
 
-export type { iElementData, iOptions, iSelectors } from 'src/types/index.d'
+export {
+  calculateDuration,
+  animateHeight,
+  setupScrollbarStyles,
+  getActiveBreakpointOptions,
+  debounce
+} from 'src/scripts/helpers'

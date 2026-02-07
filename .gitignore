@@ -17,3 +17,4 @@ pnpm-debug.log*
 *.swp
 *.swo
 package-lock.json
+.claude

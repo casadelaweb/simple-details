@@ -57,7 +57,7 @@
     min-height: 0;
     flex: 0 0 auto;
 
-    .is-opening > &, .open > & {
+    .is-opening > &, .is-closing > &, .open > & {
       display: flex;
     }
   }

@@ -1,47 +1,115 @@
 {
   "name": "simple-details",
-  "version": "0.0.3",
-  "description": "simple animated details package",
-  "main": "dist/index.d.ts",
-  "scripts": {
-    "start:vanilla": "vite --config vite.config.vanilla.ts",
-    "build:vue": "vite build --config vite.config.vue.ts",
-    "build:react": "vite build --config vite.config.react.ts",
-    "build:vanilla": "vite build --config vite.config.vanilla.ts",
-    "build": "npm run build:vue && npm run build:react && npm run build:vanilla"
-  },
+  "version": "0.0.4",
+  "description": "Lightweight animated details/accordion component for Vanilla JS, Vue 3, and React",
+  "author": "https://github.com/casadelaweb/",
+  "license": "MIT",
   "keywords": [
     "animated",
     "details",
     "summary",
-    "accordeon"
+    "accordion",
+    "collapse",
+    "expand",
+    "vue",
+    "react",
+    "vanilla"
   ],
-  "author": "https://github.com/casadelaweb/",
-  "license": "MIT",
-  "devDependencies": {
-    "@types/node": "24.2.1",
-    "sass": "1.90.0",
-    "typescript": "5.9.2",
-    "vite": "7.1.2",
-    "vite-plugin-dts": "4.5.4"
-  },
-  "dependencies": {
-    "@vitejs/plugin-react": "5.0.0",
-    "@vitejs/plugin-vue": "6.0.1",
-    "es-toolkit": "1.39.9",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
-    "vue": "3.5.18"
-  },
-  "module": "./dist/index.es.js",
+  "type": "module",
+  "main": "./dist/vanilla/simple-details-vanilla.cjs",
+  "module": "./dist/vanilla/simple-details-vanilla.js",
+  "types": "./dist/vanilla/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "require": "./dist/index.cjs.js",
-      "import": "./dist/index.es.js"
+      "import": {
+        "types": "./dist/vanilla/index.d.ts",
+        "default": "./dist/vanilla/simple-details-vanilla.js"
+      },
+      "require": {
+        "types": "./dist/vanilla/index.d.ts",
+        "default": "./dist/vanilla/simple-details-vanilla.cjs"
+      }
     },
-    "./styles.css": "./dist/styles.css"
+    "./vue": {
+      "import": {
+        "types": "./dist/vue/index.d.ts",
+        "default": "./dist/vue/simple-details-vue.js"
+      },
+      "require": {
+        "types": "./dist/vue/index.d.ts",
+        "default": "./dist/vue/simple-details-vue.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/simple-details-react.js"
+      },
+      "require": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/simple-details-react.cjs"
+      }
+    },
+    "./styles": "./dist/styles/main.css",
+    "./styles/*": "./dist/styles/*"
   },
-  "types": "./dist/index.d.ts",
-  "files": ["dist"]
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "FRAMEWORK=vue vite",
+    "dev:vanilla": "FRAMEWORK=vanilla vite",
+    "dev:vue": "FRAMEWORK=vue vite",
+    "dev:react": "FRAMEWORK=react vite",
+    "build": "npm run build:vanilla && npm run build:vue && npm run build:react && npm run build:styles",
+    "build:vanilla": "FRAMEWORK=vanilla vite build",
+    "build:vue": "FRAMEWORK=vue vite build",
+    "build:react": "FRAMEWORK=react vite build",
+    "build:styles": "vite build --config vite.config.styles.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "es-toolkit": "^1.44.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.1",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^5.1.3",
+    "@vitejs/plugin-vue": "^6.0.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sass": "^1.97.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-dts": "^4.5.4",
+    "vue": "^3.5.27"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/casadelaweb/simple-details"
+  },
+  "bugs": {
+    "url": "https://github.com/casadelaweb/simple-details/issues"
+  },
+  "homepage": "https://github.com/casadelaweb/simple-details#readme"
 }

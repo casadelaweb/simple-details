@@ -1,17 +1,24 @@
 export type iElementData = {
-  details: HTMLElement | HTMLDetailsElement,
+  details: HTMLDetailsElement,
   summary: HTMLElement,
-  button: HTMLElement | HTMLButtonElement,
+  button: HTMLElement | null,
   content: HTMLElement,
   parameters: {
     isOpen: boolean,
     isClosing: boolean,
     isOpening: boolean,
-    animation?: any
+    animation?: Animation | null
   }
 }
 
-export type iTheme = 'default' | 'dark' | 'material' | 'cute' | 'sunny' | 'blood dragon' | 'custom'
+export type ColorTheme =
+  'default'
+  | 'dark'
+  | 'material'
+  | 'cute'
+  | 'sunny'
+  | 'blood dragon'
+  | 'custom'
 
 export type iSelectors = {
   details: string,
@@ -23,13 +30,25 @@ export type iSelectors = {
   }
 }
 
+export type EasingFunction = 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'linear'
+
+export type BreakpointOptions = {
+  disabled?: boolean
+  durationMin?: number
+  durationMax?: number
+  durationPerHeight?: number
+  easing?: EasingFunction
+}
+
+export type Breakpoints = Record<number, BreakpointOptions>
+
 export type iOptions = {
-  disableAfter: number | null,
   preferButtonIfExist: boolean,
   selectors: iSelectors,
   durationMin: number,
   durationMax: number,
   durationPerHeight: number,
-  easing: 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'linear',
-  theme: iTheme
+  easing: EasingFunction,
+  theme: ColorTheme,
+  breakpoints?: Breakpoints
 }
