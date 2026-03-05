@@ -32,6 +32,11 @@ export default defineConfig(({ command }) => {
           'src/types/**/*.d.ts',
           'src/scripts/**/*.ts',
         ],
+        exclude: [
+          `src/${framework}/main.ts`,
+          `src/${framework}/main.tsx`,
+          'src/vue/App.vue',
+        ],
         outDir: `dist/${framework}`,
         rollupTypes: false,
         copyDtsFiles: true,

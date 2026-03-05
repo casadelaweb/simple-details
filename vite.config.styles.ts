@@ -1,21 +1,33 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'path'
 
-// Конфиг для сборки только стилей
+const THEMES = ['default', 'dark', 'material', 'cute', 'sunny', 'bloodDragon'] as const
+
 export default defineConfig({
   build: {
     outDir: 'dist/styles',
     emptyOutDir: true,
-    cssCodeSplit: false,
-    lib: {
-      entry: resolve(__dirname, 'src/styles/main.scss'),
-      formats: ['es'],
-      fileName: () => 'main.js',
-    },
     rollupOptions: {
-      output: {
-        assetFileNames: () => 'main.css',
+      input: {
+        main: resolve(__dirname, 'src/styles/main.scss'),
+        ...Object.fromEntries(
+          THEMES.map(t => [t, resolve(__dirname, `src/styles/entries/${t}.scss`)])
+        ),
       },
+      output: {
+        assetFileNames: (info) => {
+          const name = info.name ?? 'asset'
+          if (name === 'main.css') return 'main.css'
+          return `themes/${name}`
+        },
+        entryFileNames: '[name].js',
+        chunkFileNames: '[name].js',
+      },
+    },
+  },
+  resolve: {
+    alias: {
+      src: resolve(__dirname, 'src'),
     },
   },
 })

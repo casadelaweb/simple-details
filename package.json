@@ -1,6 +1,6 @@
 {
   "name": "simple-details",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Lightweight animated details/accordion component for Vanilla JS, Vue 3, and React",
   "author": "https://github.com/casadelaweb/",
   "license": "MIT",
@@ -51,6 +51,12 @@
       }
     },
     "./styles": "./dist/styles/main.css",
+    "./styles/themes/default": "./dist/styles/themes/default.css",
+    "./styles/themes/dark": "./dist/styles/themes/dark.css",
+    "./styles/themes/material": "./dist/styles/themes/material.css",
+    "./styles/themes/cute": "./dist/styles/themes/cute.css",
+    "./styles/themes/sunny": "./dist/styles/themes/sunny.css",
+    "./styles/themes/blood-dragon": "./dist/styles/themes/bloodDragon.css",
     "./styles/*": "./dist/styles/*"
   },
   "files": [
@@ -69,6 +75,8 @@
     "build:vue": "FRAMEWORK=vue vite build",
     "build:react": "FRAMEWORK=react vite build",
     "build:styles": "vite build --config vite.config.styles.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
@@ -96,17 +104,19 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^5.1.3",
     "@vitejs/plugin-vue": "^6.0.4",
+    "happy-dom": "^20.8.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "sass": "^1.97.3",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
     "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.0.18",
     "vue": "^3.5.27"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/casadelaweb/simple-details"
+    "url": "git+https://github.com/casadelaweb/simple-details.git"
   },
   "bugs": {
     "url": "https://github.com/casadelaweb/simple-details/issues"
