@@ -13,14 +13,9 @@ export declare class SimpleDetails {
     collapseAll(): void;
     destroy(): void;
     private getActiveOptions;
-    private expand;
     private checkDisabledState;
-    private openInstant;
     private handleClick;
     private handleResize;
-    private onAnimationFinish;
-    private open;
-    private shrink;
     private updateListeners;
 }
 //# sourceMappingURL=SimpleDetails.d.ts.map

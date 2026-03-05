@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
-import { ColorTheme, EasingFunction, Breakpoints } from './types';
+import { ColorTheme, EasingFunction, Breakpoints, ClickArea } from './types';
 export interface SimpleDetailsProps {
     button?: boolean;
-    clickArea?: 'summary' | 'button' | 'summary-and-button';
+    clickArea?: ClickArea;
     durationMin?: number;
     durationMax?: number;
     durationPerHeight?: number;

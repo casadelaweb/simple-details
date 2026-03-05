@@ -1,1 +1,0 @@
-{"version":3,"file":"dom.d.ts","sourceRoot":"","sources":["../../../../src/vanilla/utils/dom.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,UAAU,EAAE,MAAM,mBAAmB,CAAA;AAEjE,wBAAgB,kBAAkB,CAAC,QAAQ,EAAE,kBAAkB,EAAE,EAAE,SAAS,EAAE,UAAU,GAAG,YAAY,EAAE,CAsBxG;AAED,wBAAgB,mBAAmB,CAAC,OAAO,EAAE,WAAW,EAAE,MAAM,EAAE,OAAO,GAAG,IAAI,CAM/E"}

@@ -2,16 +2,18 @@
   <details ref="detailsRef"
            :class="['SimpleDetails', styles]"
            @click.stop>
-    <summary class="SimpleDetailsSummary"
+    <summary ref="summaryRef"
+             class="SimpleDetailsSummary"
              @click.prevent="handleSummaryClick">
       <span>
         <slot name="summary" />
       </span>
       <button v-if="props.button"
+              ref="buttonRef"
               class="SimpleDetailsButton"
               role="button"
               type="button"
-              @click.stop="handleToggle">
+              @click.stop="handleButtonClick">
         <slot name="button" />
       </button>
     </summary>
@@ -22,20 +24,15 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
-import type { ColorTheme, EasingFunction, Breakpoints } from 'src/types'
-import {
-  calculateDuration,
-  animateHeight,
-  setupScrollbarStyles,
-  getActiveBreakpointOptions,
-  debounce
-} from 'src/scripts/helpers'
+import { computed, ref, onMounted, onUnmounted, useTemplateRef, watch, shallowRef } from 'vue'
+import type { ColorTheme, EasingFunction, Breakpoints, ClickArea } from 'src/types'
+import { getActiveBreakpointOptions, debounce } from 'src/scripts/helpers'
+import { DetailsController } from 'src/scripts/DetailsController'
 
 const props = withDefaults(
   defineProps<{
     button?: boolean
-    clickArea?: 'summary' | 'button' | 'summary-and-button'
+    clickArea?: ClickArea
     durationMin?: number
     durationMax?: number
     durationPerHeight?: number
@@ -55,7 +52,7 @@ const props = withDefaults(
     theme: 'default',
     breakpoints: undefined,
     scrollbarClass: 'has-vertical-scrollbar',
-    modelValue: false
+    modelValue: false,
   }
 )
 
@@ -70,10 +67,13 @@ const emit = defineEmits<{
 const isOpen = ref(props.modelValue)
 const isOpening = ref(false)
 const isClosing = ref(false)
-const currentAnimation = ref<Animation | null>(null)
+
+const controller = shallowRef<DetailsController | null>(null)
 
 const detailsRef = useTemplateRef<HTMLDetailsElement>('detailsRef')
+const summaryRef = useTemplateRef<HTMLElement>('summaryRef')
 const contentRef = useTemplateRef<HTMLElement>('contentRef')
+const buttonRef = useTemplateRef<HTMLButtonElement>('buttonRef')
 
 const styles = computed(() => {
   if (props.theme) {
@@ -84,292 +84,98 @@ const styles = computed(() => {
 
 const isAnimating = computed(() => isOpening.value || isClosing.value)
 
-const baseAnimationOptions = computed(() => ({
-  durationMin: props.durationMin,
-  durationMax: props.durationMax,
-  durationPerHeight: props.durationPerHeight,
-  easing: props.easing
-}))
-
 function getActiveOptions() {
-  return getActiveBreakpointOptions(baseAnimationOptions.value, props.breakpoints)
-}
-
-function cancelCurrentAnimation(): void {
-  if (currentAnimation.value) {
-    currentAnimation.value.cancel()
-    currentAnimation.value = null
-  }
-}
-
-function onAnimationFinish(open: boolean): void {
-  if (!detailsRef.value || !contentRef.value) return
-
-  isOpening.value = false
-  isClosing.value = false
-  currentAnimation.value = null
-
-  isOpen.value = open
-  detailsRef.value.open = open
-
-  detailsRef.value.style.height = ''
-  detailsRef.value.style.overflow = ''
-
-  detailsRef.value.classList.remove('is-opening', 'is-closing')
-  contentRef.value.classList.remove('is-opening', 'is-closing')
-
-  if (open) {
-    detailsRef.value.classList.add('open')
-    contentRef.value.classList.add('open')
-    setupScrollbarStyles(contentRef.value, props.scrollbarClass)
-  } else {
-    detailsRef.value.classList.remove('open')
-    contentRef.value.classList.remove('open')
-  }
-
-  emit('update:modelValue', open)
-  emit('animationEnd', open)
-  if (open) {
-    emit('open')
-  } else {
-    emit('close')
-  }
-}
-
-function onAnimationCancel(wasOpening: boolean): void {
-  if (wasOpening) {
-    isOpening.value = false
-  } else {
-    isClosing.value = false
-  }
-}
-
-function expand(): void {
-  if (!detailsRef.value || !contentRef.value) return
-
-  const options = getActiveOptions()
-
-  isOpening.value = true
-  detailsRef.value.classList.add('is-opening')
-  contentRef.value.classList.add('is-opening')
-
-  emit('animationStart', true)
-
-  const startHeight = detailsRef.value.offsetHeight
-  const summaryEl = detailsRef.value.querySelector('.SimpleDetailsSummary') as HTMLElement
-  const endHeight = summaryEl.offsetHeight + contentRef.value.offsetHeight
-
-  if (currentAnimation.value) {
-    currentAnimation.value.cancel()
-    currentAnimation.value = null
-  }
-
-  const duration = calculateDuration(startHeight, endHeight, options)
-
-  currentAnimation.value = animateHeight(
-    detailsRef.value,
-    startHeight,
-    endHeight,
-    duration,
-    options.easing ?? props.easing,
-    () => onAnimationFinish(true),
-    () => onAnimationCancel(true)
+  return getActiveBreakpointOptions(
+    {
+      durationMin: props.durationMin,
+      durationMax: props.durationMax,
+      durationPerHeight: props.durationPerHeight,
+      easing: props.easing,
+    },
+    props.breakpoints
   )
-}
-
-function shrink(): void {
-  if (!detailsRef.value || !contentRef.value) return
-
-  const options = getActiveOptions()
-
-  isClosing.value = true
-  detailsRef.value.classList.add('is-closing')
-  contentRef.value.classList.add('is-closing')
-
-  emit('animationStart', false)
-
-  const startHeight = detailsRef.value.offsetHeight
-  const summaryEl = detailsRef.value.querySelector('.SimpleDetailsSummary') as HTMLElement
-  const endHeight = summaryEl.offsetHeight
-
-  if (currentAnimation.value) {
-    currentAnimation.value.cancel()
-    currentAnimation.value = null
-  }
-
-  const duration = calculateDuration(startHeight, endHeight, options)
-
-  currentAnimation.value = animateHeight(
-    detailsRef.value,
-    startHeight,
-    endHeight,
-    duration,
-    options.easing ?? props.easing,
-    () => onAnimationFinish(false),
-    () => onAnimationCancel(false)
-  )
-}
-
-function openWithAnimation(): void {
-  if (!detailsRef.value) return
-
-  const startHeight = detailsRef.value.offsetHeight
-  detailsRef.value.style.height = `${ startHeight }px`
-  detailsRef.value.style.overflow = 'hidden'
-
-  detailsRef.value.open = true
-
-  requestAnimationFrame(() => expand())
-}
-
-function closeWithAnimation(): void {
-  if (!detailsRef.value) return
-
-  detailsRef.value.style.overflow = 'hidden'
-  shrink()
-}
-
-function openInstant(): void {
-  if (!detailsRef.value || !contentRef.value) return
-  detailsRef.value.open = true
-  detailsRef.value.classList.add('open')
-  contentRef.value.classList.add('open')
-  isOpen.value = true
-  emit('update:modelValue', true)
-  emit('open')
-}
-
-function closeInstant(): void {
-  if (!detailsRef.value || !contentRef.value) return
-  detailsRef.value.open = false
-  detailsRef.value.classList.remove('open')
-  contentRef.value.classList.remove('open')
-  isOpen.value = false
-  emit('update:modelValue', false)
-  emit('close')
-}
-
-function handleToggle(): void {
-  const options = getActiveOptions()
-
-  if (options.disabled) {
-    if (isOpen.value) {
-      closeInstant()
-    } else {
-      openInstant()
-    }
-    return
-  }
-
-  if (isAnimating.value) {
-    cancelCurrentAnimation()
-    if (isOpening.value) {
-      isOpening.value = false
-      closeWithAnimation()
-    } else {
-      isClosing.value = false
-      openWithAnimation()
-    }
-    return
-  }
-
-  if (isOpen.value) {
-    closeWithAnimation()
-  } else {
-    openWithAnimation()
-  }
 }
 
 function handleSummaryClick(event: MouseEvent): void {
   event.preventDefault()
-  if (props.clickArea.includes('summary')) {
-    handleToggle()
+  if (props.clickArea === 'summary' || props.clickArea === 'summary-and-button') {
+    controller.value?.toggle()
+  }
+}
+
+function handleButtonClick(): void {
+  if (props.clickArea === 'button' || props.clickArea === 'summary-and-button') {
+    controller.value?.toggle()
   }
 }
 
 const handleResize = debounce(() => {
   if (!props.breakpoints) return
-
   const options = getActiveOptions()
-
   if (options.disabled && !isOpen.value) {
-    cancelCurrentAnimation()
-    openInstant()
+    controller.value?.cancelAnimation()
+    controller.value?.openInstant()
   }
 }, 100)
 
-function openDetails(): void {
-  if (!isOpen.value && !isOpening.value) {
-    const options = getActiveOptions()
-    if (options.disabled) {
-      openInstant()
-    } else {
-      openWithAnimation()
-    }
-  }
-}
-
-function closeDetails(): void {
-  if (isOpen.value && !isClosing.value) {
-    const options = getActiveOptions()
-    if (options.disabled) {
-      closeInstant()
-    } else {
-      closeWithAnimation()
-    }
-  }
-}
-
-function toggle(): void {
-  handleToggle()
-}
-
 defineExpose({
-  open: openDetails,
-  close: closeDetails,
-  toggle,
+  open: () => controller.value?.open(),
+  close: () => controller.value?.close(),
+  toggle: () => controller.value?.toggle(),
   isOpen: computed(() => isOpen.value),
-  isAnimating
+  isAnimating,
 })
 
 watch(() => props.modelValue, (newValue) => {
-  if (newValue !== isOpen.value && !isAnimating.value) {
-    const options = getActiveOptions()
-    if (options.disabled) {
-      if (newValue) {
-        openInstant()
-      } else {
-        closeInstant()
-      }
-    } else {
-      if (newValue) {
-        openWithAnimation()
-      } else {
-        closeWithAnimation()
-      }
-    }
+  const c = controller.value
+  if (!c || newValue === isOpen.value || isAnimating.value) return
+  const options = getActiveOptions()
+  if (options.disabled) {
+    if (newValue) c.openInstant()
+    else c.closeInstant()
+  } else {
+    if (newValue) c.openWithAnimation()
+    else c.closeWithAnimation()
   }
 })
 
 onMounted(() => {
-  if (detailsRef.value && contentRef.value && props.modelValue) {
-    detailsRef.value.open = true
-    detailsRef.value.classList.add('open')
-    contentRef.value.classList.add('open')
-    setupScrollbarStyles(contentRef.value, props.scrollbarClass)
-  }
+  const c = new DetailsController({
+    details: detailsRef.value!,
+    content: contentRef.value!,
+    summary: summaryRef.value!,
+    button: buttonRef.value,
+    getOptions: getActiveOptions,
+    getScrollbarClass: () => props.scrollbarClass,
+    initialOpen: props.modelValue,
+    callbacks: {
+      onStateChange: (state) => {
+        isOpen.value = state.isOpen
+        isOpening.value = state.isOpening
+        isClosing.value = state.isClosing
+      },
+      onOpenChange: (open) => emit('update:modelValue', open),
+      onOpen: () => emit('open'),
+      onClose: () => emit('close'),
+      onAnimationStart: (opening) => emit('animationStart', opening),
+      onAnimationEnd: (opening) => emit('animationEnd', opening),
+    },
+  })
+
+  controller.value = c
 
   if (props.breakpoints) {
     window.addEventListener('resize', handleResize)
     const options = getActiveOptions()
     if (options.disabled && !isOpen.value) {
-      openInstant()
+      c.openInstant()
     }
   }
 })
 
 onUnmounted(() => {
-  cancelCurrentAnimation()
+  controller.value?.destroy()
+  handleResize.cancel()
   if (props.breakpoints) {
     window.removeEventListener('resize', handleResize)
   }

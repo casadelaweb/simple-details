@@ -1,7 +1,7 @@
-import { ColorTheme, EasingFunction, Breakpoints } from './types';
+import { ColorTheme, EasingFunction, Breakpoints, ClickArea } from './types';
 type __VLS_Props = {
     button?: boolean;
-    clickArea?: 'summary' | 'button' | 'summary-and-button';
+    clickArea?: ClickArea;
     durationMin?: number;
     durationMax?: number;
     durationPerHeight?: number;
@@ -11,9 +11,6 @@ type __VLS_Props = {
     scrollbarClass?: string;
     modelValue?: boolean;
 };
-declare function openDetails(): void;
-declare function closeDetails(): void;
-declare function toggle(): void;
 declare function __VLS_template(): {
     attrs: Partial<{}>;
     slots: {
@@ -23,33 +20,35 @@ declare function __VLS_template(): {
     };
     refs: {
         detailsRef: HTMLDetailsElement;
+        summaryRef: HTMLElement;
+        buttonRef: HTMLButtonElement;
         contentRef: HTMLDivElement;
     };
     rootEl: HTMLDetailsElement;
 };
 type __VLS_TemplateResult = ReturnType<typeof __VLS_template>;
 declare const __VLS_component: import('vue').DefineComponent<__VLS_Props, {
-    open: typeof openDetails;
-    close: typeof closeDetails;
-    toggle: typeof toggle;
+    open: () => void | undefined;
+    close: () => void | undefined;
+    toggle: () => void | undefined;
     isOpen: import('vue').ComputedRef<boolean>;
     isAnimating: import('vue').ComputedRef<boolean>;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
-    "update:modelValue": (value: boolean) => any;
     open: () => any;
+    "update:modelValue": (value: boolean) => any;
     close: () => any;
     animationStart: (opening: boolean) => any;
     animationEnd: (opening: boolean) => any;
 }, string, import('vue').PublicProps, Readonly<__VLS_Props> & Readonly<{
-    "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
     onOpen?: (() => any) | undefined;
+    "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
     onClose?: (() => any) | undefined;
     onAnimationStart?: ((opening: boolean) => any) | undefined;
     onAnimationEnd?: ((opening: boolean) => any) | undefined;
 }>, {
     easing: EasingFunction;
     button: boolean;
-    clickArea: "summary" | "button" | "summary-and-button";
+    clickArea: ClickArea;
     durationMin: number;
     durationMax: number;
     durationPerHeight: number;
@@ -59,6 +58,8 @@ declare const __VLS_component: import('vue').DefineComponent<__VLS_Props, {
     modelValue: boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {
     detailsRef: HTMLDetailsElement;
+    summaryRef: HTMLElement;
+    buttonRef: HTMLButtonElement;
     contentRef: HTMLDivElement;
 }, HTMLDetailsElement>;
 declare const _default: __VLS_WithTemplateSlots<typeof __VLS_component, __VLS_TemplateResult["slots"]>;

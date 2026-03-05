@@ -6,6 +6,7 @@ export type {
   iSelectors,
   EasingFunction,
   ColorTheme,
+  ClickArea,
   Breakpoints,
   BreakpointOptions
 } from 'src/types'

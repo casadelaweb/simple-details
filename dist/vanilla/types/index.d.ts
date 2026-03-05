@@ -1,14 +1,10 @@
+import { DetailsController } from '../scripts/DetailsController';
 export type iElementData = {
   details: HTMLDetailsElement,
   summary: HTMLElement,
   button: HTMLElement | null,
   content: HTMLElement,
-  parameters: {
-    isOpen: boolean,
-    isClosing: boolean,
-    isOpening: boolean,
-    animation?: Animation | null
-  }
+  controller: DetailsController,
 }
 
 export type ColorTheme =
@@ -42,13 +38,20 @@ export type BreakpointOptions = {
 
 export type Breakpoints = Record<number, BreakpointOptions>
 
+export type ClickArea = 'summary' | 'button' | 'summary-and-button'
+
 export type iOptions = {
-  preferButtonIfExist: boolean,
+  clickArea: ClickArea,
   selectors: iSelectors,
   durationMin: number,
   durationMax: number,
   durationPerHeight: number,
   easing: EasingFunction,
   theme: ColorTheme,
-  breakpoints?: Breakpoints
+  accordion?: boolean,
+  breakpoints?: Breakpoints,
+  onOpen?: () => void,
+  onClose?: () => void,
+  onAnimationStart?: (opening: boolean) => void,
+  onAnimationEnd?: (opening: boolean) => void,
 }

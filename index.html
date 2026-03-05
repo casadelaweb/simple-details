@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta content="text/html; charset=utf-8" http-equiv="content-type">
     <meta charset="UTF-8">
@@ -118,7 +118,7 @@
       <div class="test-container">
         <h1>SimpleDetails Test Cases (Vanilla)</h1>
 
-        <!-- 1. Basic -->
+        <!-- 1. Default (basic) -->
         <section class="test-section">
           <h2>1. Default (basic)</h2>
           <details class="SimpleDetails sd-main">
@@ -198,48 +198,63 @@
           </div>
         </section>
 
-        <!-- 3. Programmatic control -->
+        <!-- 3. Controlled state -->
         <section class="test-section">
-          <h2>3. Programmatic control (openAll / collapseAll / destroy)</h2>
+          <h2>3. Controlled state</h2>
           <div class="controls">
-            <button id="btn-open-all">Open All</button>
-            <button id="btn-collapse-all">Collapse All</button>
-            <button id="btn-destroy">Destroy</button>
-            <button id="btn-reinit">Re-init</button>
-            <span class="status" id="programmatic-status">Status: active</span>
+            <button id="btn-ctrl-toggle">Toggle (closed)</button>
+            <span class="status" id="controlled-status">isOpen: false</span>
           </div>
-          <details class="SimpleDetails sd-programmatic">
+          <details class="SimpleDetails sd-controlled">
             <summary class="SimpleDetailsSummary">
-              <span>First accordion</span>
+              <span>Controlled via programmatic API</span>
               <button class="SimpleDetailsButton" type="button">▼</button>
             </summary>
             <div class="SimpleDetailsBody">
-              <p>Use the buttons above to control all accordions in this section.</p>
-            </div>
-          </details>
-          <details class="SimpleDetails sd-programmatic">
-            <summary class="SimpleDetailsSummary">
-              <span>Second accordion</span>
-              <button class="SimpleDetailsButton" type="button">▼</button>
-            </summary>
-            <div class="SimpleDetailsBody">
-              <p>Methods: openAll(), collapseAll(), destroy(), init()</p>
-            </div>
-          </details>
-          <details class="SimpleDetails sd-programmatic">
-            <summary class="SimpleDetailsSummary">
-              <span>Third accordion</span>
-              <button class="SimpleDetailsButton" type="button">▼</button>
-            </summary>
-            <div class="SimpleDetailsBody">
-              <p>After destroy(), clicking won't animate. Re-init to restore.</p>
+              <p>State: <span id="controlled-state-text">closed</span></p>
+              <p>Can be controlled by the button above or by clicking summary.</p>
             </div>
           </details>
         </section>
 
-        <!-- 4. Without button -->
+        <!-- 4. clickArea variants -->
         <section class="test-section">
-          <h2>4. Without button</h2>
+          <h2>4. clickArea variants</h2>
+
+          <details class="SimpleDetails sd-click-summary">
+            <summary class="SimpleDetailsSummary">
+              <span>clickArea="summary" — click only on text</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Button doesn't respond to click, only summary.</p>
+            </div>
+          </details>
+
+          <details class="SimpleDetails sd-click-button">
+            <summary class="SimpleDetailsSummary">
+              <span>clickArea="button" — click only on button</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Summary doesn't respond to click, only button.</p>
+            </div>
+          </details>
+
+          <details class="SimpleDetails sd-click-both">
+            <summary class="SimpleDetailsSummary">
+              <span>clickArea="summary-and-button" — both</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Both summary and button respond to click (default).</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 5. Without button -->
+        <section class="test-section">
+          <h2>5. Without button</h2>
           <details class="SimpleDetails sd-main">
             <summary class="SimpleDetailsSummary">
               <span>Component without button — click on entire summary</span>
@@ -250,9 +265,131 @@
           </details>
         </section>
 
-        <!-- 5. Long content (scrollbar) -->
+        <!-- 6. Animation duration -->
         <section class="test-section">
-          <h2>5. Long content (scrollbar)</h2>
+          <h2>6. Animation duration</h2>
+
+          <details class="SimpleDetails sd-fast">
+            <summary class="SimpleDetailsSummary">
+              <span>Fast animation (100-300ms)</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Fast open and close.</p>
+              <p>durationMin: 100, durationMax: 300</p>
+            </div>
+          </details>
+
+          <details class="SimpleDetails sd-slow-dur">
+            <summary class="SimpleDetailsSummary">
+              <span>Slow animation (500-2000ms)</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Slow smooth opening.</p>
+              <p>durationMin: 500, durationMax: 2000, durationPerHeight: 2</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 7. Easing functions -->
+        <section class="test-section">
+          <h2>7. Easing functions</h2>
+          <div class="easing-grid">
+            <details class="SimpleDetails sd-ease-linear">
+              <summary class="SimpleDetailsSummary">
+                <span>linear</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Linear animation without acceleration.</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-ease-ease">
+              <summary class="SimpleDetailsSummary">
+                <span>ease</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Standard ease.</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-ease-in">
+              <summary class="SimpleDetailsSummary">
+                <span>ease-in</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Slow start, fast end.</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-ease-out">
+              <summary class="SimpleDetailsSummary">
+                <span>ease-out</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Fast start, slow end.</p>
+              </div>
+            </details>
+
+            <details class="SimpleDetails sd-ease-in-out">
+              <summary class="SimpleDetailsSummary">
+                <span>ease-in-out</span>
+                <button class="SimpleDetailsButton" type="button">▼</button>
+              </summary>
+              <div class="SimpleDetailsBody">
+                <p>Slow start and end.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 8. Programmatic control -->
+        <section class="test-section">
+          <h2>8. Programmatic control (ref)</h2>
+          <div class="controls">
+            <button id="btn-prog-open">Open</button>
+            <button id="btn-prog-close">Close</button>
+            <button id="btn-prog-toggle">Toggle</button>
+            <span class="status" id="prog-status">isOpen: false, isAnimating: false</span>
+          </div>
+          <details class="SimpleDetails sd-programmatic">
+            <summary class="SimpleDetailsSummary">
+              <span>Controlled via programmatic methods</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Use the buttons above to control.</p>
+              <p>Methods: open(), close(), toggle()</p>
+              <p>Properties: isOpen, isAnimating</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Events -->
+        <section class="test-section">
+          <h2>9. Events</h2>
+          <div class="events-log" id="events-log">
+            <strong>Event log:</strong>
+          </div>
+          <details class="SimpleDetails sd-events">
+            <summary class="SimpleDetailsSummary">
+              <span>Component with event callbacks</span>
+              <button class="SimpleDetailsButton" type="button">▼</button>
+            </summary>
+            <div class="SimpleDetailsBody">
+              <p>Open/close to see events in the log.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 10. Long content (scrollbar) -->
+        <section class="test-section">
+          <h2>10. Long content (scrollbar)</h2>
           <details class="SimpleDetails sd-main">
             <summary class="SimpleDetailsSummary">
               <span>Lots of content — scrollbar test</span>
@@ -283,9 +420,9 @@
           </details>
         </section>
 
-        <!-- 6. Fast clicks (animation cancellation) -->
+        <!-- 11. Fast clicks (animation cancellation) -->
         <section class="test-section">
-          <h2>6. Fast clicks (animation cancellation)</h2>
+          <h2>11. Fast clicks (animation cancellation)</h2>
           <details class="SimpleDetails sd-slow">
             <summary class="SimpleDetailsSummary">
               <span>Click rapidly several times!</span>
@@ -298,17 +435,17 @@
           </details>
         </section>
 
-        <!-- 7. Breakpoints -->
+        <!-- 12. Breakpoints (adaptive settings) -->
         <section class="test-section">
-          <h2>7. Breakpoints (adaptive settings)</h2>
+          <h2>12. Breakpoints (adaptive settings)</h2>
 
           <details class="SimpleDetails sd-bp-disabled">
             <summary class="SimpleDetailsSummary">
-              <span>disabled: true on screens >= 1024px</span>
+              <span>disabled: true on screens &gt;= 1024px</span>
               <button class="SimpleDetailsButton" type="button">▼</button>
             </summary>
             <div class="SimpleDetailsBody">
-              <p>On wide screens (>=1024px) animation is disabled and element is always open.</p>
+              <p>On wide screens (&gt;=1024px) animation is disabled and element is always open.</p>
               <p>Resize the browser window to see animation.</p>
             </div>
           </details>
@@ -320,8 +457,8 @@
             </summary>
             <div class="SimpleDetailsBody">
               <p>Base animation: 333-1000ms, ease-in-out</p>
-              <p>>=768px: 200-400ms, ease-out</p>
-              <p>>=1200px: 100-200ms, linear</p>
+              <p>&gt;=768px: 200-400ms, ease-out</p>
+              <p>&gt;=1200px: 100-200ms, linear</p>
               <p>Try resizing the window!</p>
             </div>
           </details>
@@ -333,30 +470,30 @@
             </summary>
             <div class="SimpleDetailsBody">
               <p>Mobile (&lt;600px): very slow (800-1500ms)</p>
-              <p>Tablets (>=600px): medium (400-800ms)</p>
-              <p>Laptops (>=900px): fast (200-400ms)</p>
-              <p>Desktop (>=1200px): disabled</p>
+              <p>Tablets (&gt;=600px): medium (400-800ms)</p>
+              <p>Laptops (&gt;=900px): fast (200-400ms)</p>
+              <p>Desktop (&gt;=1200px): disabled</p>
             </div>
           </details>
         </section>
 
-        <!-- 8. Initially open -->
+        <!-- 13. Initially open -->
         <section class="test-section">
-          <h2>8. Initially open (open attribute)</h2>
+          <h2>13. Initially open</h2>
           <details class="SimpleDetails sd-main" open>
             <summary class="SimpleDetailsSummary">
               <span>Open by default</span>
               <button class="SimpleDetailsButton" type="button">▼</button>
             </summary>
             <div class="SimpleDetailsBody">
-              <p>This element has the <code>open</code> attribute set in HTML.</p>
+              <p>This component is open on page load.</p>
             </div>
           </details>
         </section>
 
-        <!-- 9. Nested details -->
+        <!-- 14. Nested components -->
         <section class="test-section">
-          <h2>9. Nested details</h2>
+          <h2>14. Nested components</h2>
           <details class="SimpleDetails sd-main">
             <summary class="SimpleDetailsSummary">
               <span>Outer level</span>
@@ -384,60 +521,6 @@
                   </details>
                 </div>
               </details>
-            </div>
-          </details>
-        </section>
-
-        <!-- 10. Rich HTML content -->
-        <section class="test-section">
-          <h2>10. Rich HTML content</h2>
-          <details class="SimpleDetails sd-main">
-            <summary class="SimpleDetailsSummary">
-              <span>Various HTML elements inside body</span>
-              <button class="SimpleDetailsButton" type="button">▼</button>
-            </summary>
-            <div class="SimpleDetailsBody">
-              <h3>Headings and text</h3>
-              <p>Regular paragraph with <a href="/">an example link</a>
-                and an <a href="https://example.com" target="_blank">external link</a>.</p>
-
-              <h3>Ordered list</h3>
-              <ol>
-                <li>First item</li>
-                <li>Second item with <em>italic</em> text</li>
-                <li>Third item with <strong>bold</strong> text</li>
-              </ol>
-
-              <h3>Unordered list</h3>
-              <ul>
-                <li>Item A</li>
-                <li>Item B</li>
-                <li>Item C</li>
-              </ul>
-
-              <p>Text with <code>code</code>,
-                <span style="color: red;">red</span>,
-                <small>small</small>,
-                <mark>highlighted</mark>.</p>
-
-              <blockquote>
-                This is a blockquote example with some quoted text content.
-              </blockquote>
-
-              <p>Subscript: H<sub>2</sub>O, Superscript: x<sup>2</sup>.</p>
-
-              <hr>
-
-              <table border="1">
-                <tr>
-                  <th>Header 1</th>
-                  <th>Header 2</th>
-                </tr>
-                <tr>
-                  <td>Cell 1</td>
-                  <td>Cell 2</td>
-                </tr>
-              </table>
             </div>
           </details>
         </section>

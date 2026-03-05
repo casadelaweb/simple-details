@@ -4,22 +4,16 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
   type ReactNode,
   type MouseEvent,
 } from 'react'
-import type { ColorTheme, EasingFunction, Breakpoints } from 'src/types'
-import {
-  calculateDuration,
-  animateHeight,
-  setupScrollbarStyles,
-  getActiveBreakpointOptions,
-  debounce,
-} from 'src/scripts/helpers'
+import type { ColorTheme, EasingFunction, Breakpoints, ClickArea } from 'src/types'
+import { getActiveBreakpointOptions, debounce } from 'src/scripts/helpers'
+import { DetailsController } from 'src/scripts/DetailsController'
 
 export interface SimpleDetailsProps {
   button?: boolean
-  clickArea?: 'summary' | 'button' | 'summary-and-button'
+  clickArea?: ClickArea
   durationMin?: number
   durationMax?: number
   durationPerHeight?: number
@@ -75,326 +69,144 @@ const SimpleDetails = forwardRef<SimpleDetailsRef, SimpleDetailsProps>(function 
 ) {
   const isControlled = controlledOpen !== undefined
 
-  const [isOpen, setIsOpen] = useState(isControlled ? controlledOpen : defaultOpen)
-
   const detailsRef = useRef<HTMLDetailsElement>(null)
+  const summaryRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
-  const animationRef = useRef<Animation | null>(null)
-  const isOpeningRef = useRef(false)
-  const isClosingRef = useRef(false)
-
-  const isOpenRef = useRef(isOpen)
-  isOpenRef.current = isOpen
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const controllerRef = useRef<DetailsController | null>(null)
 
   const callbacksRef = useRef({ onOpenChange, onOpen, onClose, onAnimationStart, onAnimationEnd })
   callbacksRef.current = { onOpenChange, onOpen, onClose, onAnimationStart, onAnimationEnd }
 
-  const propsRef = useRef({ scrollbarClass, durationMin, durationMax, durationPerHeight, easing, breakpoints })
-  propsRef.current = { scrollbarClass, durationMin, durationMax, durationPerHeight, easing, breakpoints }
+  const propsRef = useRef({
+    scrollbarClass,
+    durationMin,
+    durationMax,
+    durationPerHeight,
+    easing,
+    breakpoints,
+    clickArea
+  })
+  propsRef.current = {
+    scrollbarClass,
+    durationMin,
+    durationMax,
+    durationPerHeight,
+    easing,
+    breakpoints,
+    clickArea
+  }
 
-  const themeClass = theme ? `sd_${theme.replace(' ', '_')}` : ''
+  const themeClass = theme ? `sd_${ theme.replace(' ', '_') }` : ''
 
   function getActiveOptions() {
     const p = propsRef.current
     return getActiveBreakpointOptions(
-      { durationMin: p.durationMin, durationMax: p.durationMax, durationPerHeight: p.durationPerHeight, easing: p.easing },
+      {
+        durationMin: p.durationMin,
+        durationMax: p.durationMax,
+        durationPerHeight: p.durationPerHeight,
+        easing: p.easing
+      },
       p.breakpoints
     )
   }
 
-  function cancelCurrentAnimation(): void {
-    if (animationRef.current) {
-      animationRef.current.cancel()
-      animationRef.current = null
-    }
-  }
-
-  function onAnimationFinish(open: boolean): void {
-    const details = detailsRef.current
-    const content = contentRef.current
-    if (!details || !content) return
-
-    isOpeningRef.current = false
-    isClosingRef.current = false
-    animationRef.current = null
-
-    setIsOpen(open)
-    details.open = open
-
-    details.style.height = ''
-    details.style.overflow = ''
-
-    details.classList.remove('is-opening', 'is-closing')
-    content.classList.remove('is-opening', 'is-closing')
-
-    if (open) {
-      details.classList.add('open')
-      content.classList.add('open')
-      setupScrollbarStyles(content, propsRef.current.scrollbarClass)
-    } else {
-      details.classList.remove('open')
-      content.classList.remove('open')
-    }
-
-    const cbs = callbacksRef.current
-    cbs.onOpenChange?.(open)
-    cbs.onAnimationEnd?.(open)
-    if (open) {
-      cbs.onOpen?.()
-    } else {
-      cbs.onClose?.()
-    }
-  }
-
-  function onAnimationCancel(wasOpening: boolean): void {
-    if (wasOpening) {
-      isOpeningRef.current = false
-    } else {
-      isClosingRef.current = false
-    }
-  }
-
-  function expand(): void {
-    const details = detailsRef.current
-    const content = contentRef.current
-    if (!details || !content) return
-
-    const options = getActiveOptions()
-
-    isOpeningRef.current = true
-    details.classList.add('is-opening')
-    content.classList.add('is-opening')
-
-    callbacksRef.current.onAnimationStart?.(true)
-
-    const startHeight = details.offsetHeight
-    const summaryEl = details.querySelector('.SimpleDetailsSummary') as HTMLElement
-    const endHeight = summaryEl.offsetHeight + content.offsetHeight
-
-    if (animationRef.current) {
-      animationRef.current.cancel()
-      animationRef.current = null
-    }
-
-    const duration = calculateDuration(startHeight, endHeight, options)
-
-    animationRef.current = animateHeight(
-      details,
-      startHeight,
-      endHeight,
-      duration,
-      options.easing ?? easing,
-      () => onAnimationFinish(true),
-      () => onAnimationCancel(true)
-    )
-  }
-
-  function shrink(): void {
-    const details = detailsRef.current
-    const content = contentRef.current
-    if (!details || !content) return
-
-    const options = getActiveOptions()
-
-    isClosingRef.current = true
-    details.classList.add('is-closing')
-    content.classList.add('is-closing')
-
-    callbacksRef.current.onAnimationStart?.(false)
-
-    const startHeight = details.offsetHeight
-    const summaryEl = details.querySelector('.SimpleDetailsSummary') as HTMLElement
-    const endHeight = summaryEl.offsetHeight
-
-    if (animationRef.current) {
-      animationRef.current.cancel()
-      animationRef.current = null
-    }
-
-    const duration = calculateDuration(startHeight, endHeight, options)
-
-    animationRef.current = animateHeight(
-      details,
-      startHeight,
-      endHeight,
-      duration,
-      options.easing ?? easing,
-      () => onAnimationFinish(false),
-      () => onAnimationCancel(false)
-    )
-  }
-
-  function openWithAnimation(): void {
-    const details = detailsRef.current
-    if (!details) return
-
-    const startHeight = details.offsetHeight
-    details.style.height = `${startHeight}px`
-    details.style.overflow = 'hidden'
-
-    details.open = true
-
-    requestAnimationFrame(() => expand())
-  }
-
-  function closeWithAnimation(): void {
-    const details = detailsRef.current
-    if (!details) return
-
-    details.style.overflow = 'hidden'
-    shrink()
-  }
-
-  function openInstant(): void {
-    const details = detailsRef.current
-    const content = contentRef.current
-    if (!details || !content) return
-
-    details.open = true
-    details.classList.add('open')
-    content.classList.add('open')
-    setIsOpen(true)
-    callbacksRef.current.onOpenChange?.(true)
-    callbacksRef.current.onOpen?.()
-  }
-
-  function closeInstant(): void {
-    const details = detailsRef.current
-    const content = contentRef.current
-    if (!details || !content) return
-
-    details.open = false
-    details.classList.remove('open')
-    content.classList.remove('open')
-    setIsOpen(false)
-    callbacksRef.current.onOpenChange?.(false)
-    callbacksRef.current.onClose?.()
-  }
-
-  const handleToggle = useCallback((): void => {
-    const options = getActiveOptions()
-
-    if (options.disabled) {
-      if (isOpenRef.current) {
-        closeInstant()
-      } else {
-        openInstant()
-      }
-      return
-    }
-
-    const isAnimating = isOpeningRef.current || isClosingRef.current
-    if (isAnimating) {
-      cancelCurrentAnimation()
-      if (isOpeningRef.current) {
-        isOpeningRef.current = false
-        closeWithAnimation()
-      } else {
-        isClosingRef.current = false
-        openWithAnimation()
-      }
-      return
-    }
-
-    if (isOpenRef.current) {
-      closeWithAnimation()
-    } else {
-      openWithAnimation()
-    }
-  }, [])
-
   const handleSummaryClick = useCallback((event: MouseEvent): void => {
     event.preventDefault()
-    if (clickArea.includes('summary')) {
-      handleToggle()
+    const { clickArea } = propsRef.current
+    if (clickArea === 'summary' || clickArea === 'summary-and-button') {
+      controllerRef.current?.toggle()
     }
-  }, [clickArea, handleToggle])
+  }, [])
 
   const handleButtonClick = useCallback((event: MouseEvent): void => {
     event.stopPropagation()
-    if (clickArea.includes('button')) {
-      handleToggle()
-    }
-  }, [clickArea, handleToggle])
-
-  const openDetails = useCallback((): void => {
-    if (!isOpenRef.current && !isOpeningRef.current) {
-      const options = getActiveOptions()
-      if (options.disabled) {
-        openInstant()
-      } else {
-        openWithAnimation()
-      }
-    }
-  }, [])
-
-  const closeDetails = useCallback((): void => {
-    if (isOpenRef.current && !isClosingRef.current) {
-      const options = getActiveOptions()
-      if (options.disabled) {
-        closeInstant()
-      } else {
-        closeWithAnimation()
-      }
+    const { clickArea } = propsRef.current
+    if (clickArea === 'button' || clickArea === 'summary-and-button') {
+      controllerRef.current?.toggle()
     }
   }, [])
 
   useImperativeHandle(ref, () => ({
-    open: openDetails,
-    close: closeDetails,
-    toggle: handleToggle,
-    get isOpen() { return isOpenRef.current },
-    get isAnimating() { return isOpeningRef.current || isClosingRef.current },
-  }), [openDetails, closeDetails, handleToggle])
-
-  useEffect(() => {
-    if (!isControlled) return
-    const isAnimating = isOpeningRef.current || isClosingRef.current
-    if (controlledOpen === isOpenRef.current || isAnimating) return
-
-    const options = getActiveOptions()
-    if (options.disabled) {
-      if (controlledOpen) {
-        openInstant()
-      } else {
-        closeInstant()
-      }
-    } else {
-      if (controlledOpen) {
-        openWithAnimation()
-      } else {
-        closeWithAnimation()
-      }
-    }
-  }, [controlledOpen, isControlled])
+    open: () => controllerRef.current?.open(),
+    close: () => controllerRef.current?.close(),
+    toggle: () => controllerRef.current?.toggle(),
+    get isOpen() {
+      return controllerRef.current?.isOpen ?? false
+    },
+    get isAnimating() {
+      return controllerRef.current?.isAnimating ?? false
+    },
+  }), [])
 
   useEffect(() => {
     const details = detailsRef.current
+    const summaryEl = summaryRef.current
     const content = contentRef.current
+    if (!details || !summaryEl || !content) return
+
     const initialOpen = isControlled ? controlledOpen : defaultOpen
 
-    if (details && content && initialOpen) {
-      details.open = true
-      details.classList.add('open')
-      content.classList.add('open')
-      setupScrollbarStyles(content, scrollbarClass)
+    const controller = new DetailsController({
+      details,
+      content,
+      summary: summaryEl,
+      button: buttonRef.current,
+      getOptions: getActiveOptions,
+      getScrollbarClass: () => propsRef.current.scrollbarClass,
+      initialOpen: initialOpen ?? false,
+      callbacks: {
+        onOpenChange: (open) => callbacksRef.current.onOpenChange?.(open),
+        onOpen: () => callbacksRef.current.onOpen?.(),
+        onClose: () => callbacksRef.current.onClose?.(),
+        onAnimationStart: (opening) => callbacksRef.current.onAnimationStart?.(opening),
+        onAnimationEnd: (opening) => callbacksRef.current.onAnimationEnd?.(opening),
+      },
+    })
+
+    controllerRef.current = controller
+
+    return () => {
+      controller.destroy()
+      controllerRef.current = null
     }
   }, [])
+
+  useEffect(() => {
+    if (!isControlled) return
+    const controller = controllerRef.current
+    if (!controller || controlledOpen === controller.isOpen || controller.isAnimating) return
+
+    const options = getActiveOptions()
+    if (options.disabled) {
+      if (controlledOpen) controller.openInstant()
+      else controller.closeInstant()
+    } else {
+      if (controlledOpen) controller.openWithAnimation()
+      else controller.closeWithAnimation()
+    }
+  }, [controlledOpen, isControlled])
 
   useEffect(() => {
     if (!breakpoints) return
 
     const handleResize = debounce(() => {
+      const controller = controllerRef.current
+      if (!controller) return
       const options = getActiveOptions()
-      if (options.disabled && !isOpenRef.current) {
-        cancelCurrentAnimation()
-        openInstant()
+      if (options.disabled && !controller.isOpen) {
+        controller.cancelAnimation()
+        controller.openInstant()
       }
     }, 100)
 
-    const options = getActiveOptions()
-    if (options.disabled && !isOpenRef.current) {
-      openInstant()
+    const controller = controllerRef.current
+    if (controller) {
+      const options = getActiveOptions()
+      if (options.disabled && !controller.isOpen) {
+        controller.openInstant()
+      }
     }
 
     window.addEventListener('resize', handleResize)
@@ -404,36 +216,34 @@ const SimpleDetails = forwardRef<SimpleDetailsRef, SimpleDetailsProps>(function 
     }
   }, [breakpoints])
 
-  useEffect(() => {
-    return () => cancelCurrentAnimation()
-  }, [])
-
   const classNames = ['SimpleDetails', themeClass, className].filter(Boolean).join(' ')
 
   return (
     <details
-      ref={detailsRef}
-      className={classNames}
-      onClick={(e) => e.stopPropagation()}
+      ref={ detailsRef }
+      className={ classNames }
+      onClick={ (e) => e.stopPropagation() }
     >
       <summary
+        ref={ summaryRef as any }
         className="SimpleDetailsSummary"
-        onClick={handleSummaryClick}
+        onClick={ handleSummaryClick }
       >
-        <span>{summary}</span>
-        {button && (
+        <span>{ summary }</span>
+        { button && (
           <button
+            ref={ buttonRef }
             className="SimpleDetailsButton"
             role="button"
             type="button"
-            onClick={handleButtonClick}
+            onClick={ handleButtonClick }
           >
-            {buttonContent}
+            { buttonContent }
           </button>
-        )}
+        ) }
       </summary>
-      <div ref={contentRef} className="SimpleDetailsBody">
-        {children}
+      <div ref={ contentRef } className="SimpleDetailsBody">
+        { children }
       </div>
     </details>
   )
